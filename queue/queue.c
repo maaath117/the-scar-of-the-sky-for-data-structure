@@ -5,9 +5,18 @@
 
 /* 05 如影随形 */
 int enqueue(TrailQueue *q, Position pos) {
-    return -2;  /* TODO */
+    /* 队满与队空都可能 front == rear，用 size 区分。 */
+    if (q->size == CAPACITY) return 0;
+    q->data[q->rear] = pos;
+    q->rear = (q->rear + 1) % CAPACITY;
+    ++q->size;
+    return 1;
 }
 
 int dequeue(TrailQueue *q, Position *pos) {
-    return -2;  /* TODO */
+    if (q->size == 0) return 0;
+    *pos = q->data[q->front];
+    q->front = (q->front + 1) % CAPACITY;
+    --q->size;
+    return 1;
 }
